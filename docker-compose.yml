@@ -1,0 +1,19 @@
+# network_mode host: arp-scan ve la LAN real. BIND = IP por la que quieres servir el mapa
+# (IP de Tailscale o de la LAN; 127.0.0.1 si solo lo abres en local).
+services:
+  estigia:
+    build: .
+    container_name: estigia
+    restart: unless-stopped
+    network_mode: host
+    env_file: .env
+    environment:
+      KNOWN_FILE: /data/known.json  # opcional: nombres de tus equipos (ver known.json.example)
+    cap_drop: [ALL]
+    cap_add: [NET_RAW, DAC_OVERRIDE]  # DAC_OVERRIDE: root del contenedor escribe en ./data aunque sea de tu usuario
+    read_only: true
+    mem_limit: 128m
+    volumes:
+      - ./data:/data  # historial SQLite y known.json
+      # Solo si usas Tailscale (si no existe, Estigia sigue sin él); quita la línea si no:
+      - /var/run/tailscale/tailscaled.sock:/var/run/tailscale/tailscaled.sock:ro

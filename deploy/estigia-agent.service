@@ -1,0 +1,15 @@
+# Agente de escaneo para otra red, sin Docker. Copia estigia.py a /opt/estigia y instala arp-scan.
+[Unit]
+Description=Estigia (agente de escaneo ARP)
+After=network-online.target
+
+[Service]
+Environment="SITE_NAME=Internet · Lab" BIND=192.168.1.10 PORT=8110 "SCAN_NETS=eth0=192.168.1.0/24"
+WorkingDirectory=/opt/estigia
+ExecStart=/usr/bin/python3 /opt/estigia/estigia.py
+# arp-scan necesita CAP_NET_RAW
+AmbientCapabilities=CAP_NET_RAW
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

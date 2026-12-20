@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Estigia · Mapa de red</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d0b13'/%3E%3Cpath d='M6 11c4-4 6 4 10 0s6 4 10 0M6 19c4-4 6 4 10 0s6 4 10 0' fill='none' stroke='%23a855f7' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("estigia-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#map">Saltar al mapa</a>
+
+<!-- Iconos por tipo (estilo diagrama de red): trazo currentColor, caja 48x48 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-internet" viewBox="0 0 48 48"><circle cx="24" cy="24" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/><ellipse cx="24" cy="24" rx="5.5" ry="13" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 24h26M13 17h22M13 31h22" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-grupo" viewBox="0 0 48 48"><rect x="11" y="15" width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 11h16M19 24h10M24 19v10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-tailnet" viewBox="0 0 48 48"><path d="M14 33a8 8 0 0 1-1-15.9A11 11 0 0 1 34 14a9 9 0 0 1 1 19z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="19" cy="25" r="2" fill="currentColor"/><circle cx="29" cy="25" r="2" fill="currentColor"/><circle cx="24" cy="19" r="2" fill="currentColor"/><path d="M24 19l-5 6h10z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-router" viewBox="0 0 48 48"><rect x="6" y="26" width="36" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="13" cy="32" r="1.8" fill="currentColor"/><circle cx="19" cy="32" r="1.8" fill="currentColor"/><path d="M30 32h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M24 26V17M18 11l6-5 6 5M18 22l6-5 6 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-servidor" viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="8" y="19" width="32" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="8" y="32" width="32" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="14" cy="11.5" r="1.7" fill="currentColor"/><circle cx="14" cy="24.5" r="1.7" fill="currentColor"/><circle cx="14" cy="37.5" r="1.7" fill="currentColor"/><path d="M26 11.5h8M26 24.5h8M26 37.5h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-pc" viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 33v7M15 41h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-movil" viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M21 10h6M21 38h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-subred" viewBox="0 0 48 48"><rect x="5" y="17" width="38" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 31v5M19 31v5M26 31v5M33 31v5M12 17v-5M19 17v-5M26 17v-5M33 17v-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M11 24h26" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/></symbol>
+    <symbol id="i-vm" viewBox="0 0 48 48"><path d="M24 5l16 9v20l-16 9-16-9V14z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 14l16 9 16-9M24 23v20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lan" viewBox="0 0 48 48"><rect x="17" y="5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="33" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="30" y="33" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 15v9M11 33v-9h26v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="bar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 11c4-4 6 4 10 0s6 4 10 0 4 0 6-1M3 20c4-4 6 4 10 0s6 4 10 0 4 0 6-1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div>
+        <h1>Estigia</h1>
+        <p class="sub">Mapa de red</p>
+      </div>
+    </div>
+
+    <div class="search">
+      <label class="sr" for="q">Buscar equipo</label>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Buscar por nombre, IP o SO" autocomplete="off" spellcheck="false" aria-describedby="q-hint">
+      <kbd id="q-hint" aria-label="Atajo: tecla barra">/</kbd>
+    </div>
+
+    <div class="summary" id="summary" role="status" aria-live="polite"></div>
+
+    <div class="tools">
+      <button class="btn" id="organize" type="button" aria-label="Organizar el mapa"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2.5" width="6" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="2.5" y="13.5" width="6" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="11.5" y="13.5" width="6" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 6.5v3.5M5.5 13.5V10h9v3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="btn-text"><span class="pref">Organizar · </span><b id="organize-mode"></b></span></button>
+      <button class="btn" id="activity" type="button" aria-expanded="false" aria-controls="events"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h4l2-6 4 12 2-6h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn-text">Actividad</span></button>
+      <details class="menu" id="export">
+        <summary class="btn" role="button" aria-label="Exportar el mapa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn-text">Exportar</span></summary>
+        <div class="items"><a href="/api/export?format=json" download="estigia.json">JSON</a><a href="/api/export?format=csv" download="estigia.csv">CSV</a><button id="exp-svg" type="button">SVG</button></div>
+      </details>
+      <button class="btn" id="refresh" type="button" aria-label="Actualizar ahora"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-2-4.5M16 3v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn-text" id="updated">Actualizar</span></button>
+      <button class="btn icon" id="theme" type="button" aria-label="Cambiar tema" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 11.5A7 7 0 0 1 8.5 3.5a7 7 0 1 0 8 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <svg id="map" class="map" role="group" aria-label="Mapa de topología. Usa Tab para recorrer los equipos, Intro para ver su detalle y las flechas para moverlos." tabindex="-1">
+      <defs>
+        <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+      </defs>
+      <rect class="bg" width="100%" height="100%" fill="url(#grid)"/>
+      <g id="world"><g id="zones"></g><g id="links"></g><g id="nodes"></g></g>
+    </svg>
+
+    <div class="zoom" role="group" aria-label="Zoom del mapa">
+      <button class="btn icon" id="zin" type="button" aria-label="Acercar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button class="btn icon" id="zout" type="button" aria-label="Alejar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button class="btn icon" id="fit" type="button" aria-label="Ajustar a pantalla"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="btn icon" id="relayout" type="button" aria-label="Reordenar nodos"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2.5" width="6" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="2.5" y="13.5" width="6" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="11.5" y="13.5" width="6" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 6.5v3.5M5.5 13.5V10h9v3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+
+    <details class="legend" id="legend" open>
+      <summary>Leyenda</summary>
+      <ul id="legend-types"></ul>
+      <ul class="states">
+        <li><span class="dot on"></span>En línea</li>
+        <li><span class="dot off"></span>Sin conexión</li>
+        <li><span class="dot unk"></span>Sin reconocer</li>
+      </ul>
+    </details>
+
+    <!-- Estados de la vista -->
+    <div class="overlay" id="loading" role="status">
+      <div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p>Cargando la topología…</p>
+    </div>
+    <div class="overlay hidden" id="error" role="alert">
+      <svg class="big" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l19 34H5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 20v9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="34" r="1.7" fill="currentColor"/></svg>
+      <h2>No se pudo leer la red</h2>
+      <p id="error-msg">Tailscale no responde.</p>
+      <p class="hint">Comprueba que <code>tailscaled</code> está activo y que el servicio puede leer su socket.</p>
+      <button class="btn primary" id="retry" type="button">Reintentar</button>
+    </div>
+    <div class="overlay hidden" id="empty">
+      <svg class="big" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-tailnet"/></svg>
+      <h2>Todavía no hay equipos</h2>
+      <p>La tailnet no ha devuelto ningún equipo. Añade uno desde la consola de Tailscale y vuelve a actualizar.</p>
+      <button class="btn primary" id="retry2" type="button">Actualizar</button>
+    </div>
+    <div class="banner hidden" id="stale" role="status"><span>No se pudo actualizar. Se muestran datos de <b id="stale-at"></b>.</span><button class="btn" id="retry3" type="button">Reintentar</button></div>
+    <div class="nomatch hidden" id="nomatch" role="status">Ningún equipo coincide con la búsqueda.</div>
+
+    <aside class="panel hidden" id="panel" aria-labelledby="p-title" tabindex="-1">
+      <button class="btn icon close" id="p-close" type="button" aria-label="Cerrar detalle"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="p-head">
+        <svg class="p-icon" viewBox="0 0 48 48" aria-hidden="true"><use id="p-use" href="#i-pc"/></svg>
+        <div><h2 id="p-title"></h2><span class="chip" id="p-state"></span></div>
+      </div>
+      <dl id="p-list"></dl>
+      <div id="p-extra"></div>
+    </aside>
+
+    <aside class="panel hidden" id="events" aria-labelledby="ev-title" tabindex="-1">
+      <button class="btn icon close" id="ev-close" type="button" aria-label="Cerrar actividad"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <h2 id="ev-title" class="ev-title">Actividad</h2>
+      <ul id="ev-list" class="ev-list"></ul>
+    </aside>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
